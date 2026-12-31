@@ -1,3 +1,51 @@
+// ACCIO original short synthesized UI sound effects. No network or audio files.
+const ACCIO_FX=(()=>{
+  const patterns={
+    bell:[[920,0,.18,'sine',.16],[1380,.07,.22,'sine',.10],[1840,.14,.2,'sine',.07]],
+    reveal:[[740,0,.12,'sine',.16],[1110,.10,.15,'sine',.14],[1480,.20,.25,'sine',.11]],
+    stone:[[240,0,.06,'triangle',.18],[370,.025,.065,'sine',.12]],
+    cpu:[[200,0,.07,'triangle',.17],[300,.035,.06,'sine',.10]],
+    robot:[[440,0,.075,'triangle',.15],[590,.08,.08,'triangle',.12]],
+    count:[[530,0,.08,'triangle',.15]],
+    flip:[[520,0,.06,'sine',.14],[780,.025,.075,'triangle',.08]],
+    pick:[[660,0,.07,'sine',.16]],
+    good:[[880,0,.10,'sine',.17],[1320,.10,.15,'sine',.15]],
+    retry:[[410,0,.09,'sine',.12],[335,.09,.12,'sine',.10]],
+    draw:[[520,0,.12,'triangle',.13],[520,.15,.11,'triangle',.10]],
+    clear:[[660,0,.12,'sine',.14],[880,.10,.13,'sine',.14],[1320,.22,.27,'sine',.12]],
+    hint:[[950,0,.12,'sine',.12],[1170,.14,.11,'sine',.10]]
+  };
+  const key='accio.game.sound.omikuji.v1';let enabled=true, ctx=null, master=null, generation=0;
+  const playing=new Set();
+  try{enabled=localStorage.getItem(key)!=='off'}catch{}
+  function sync(){if(!button)return;button.textContent=enabled?'🔊 音 ON':'🔇 音 OFF';if(button.setAttribute)button.setAttribute('aria-pressed',String(enabled));}
+  const button=typeof document!=='undefined'?document.getElementById('accio-sound-toggle'):null;
+  function stop(){generation++;for(const o of playing){try{o.stop()}catch{}}playing.clear();}
+  function play(name){
+    if(!enabled||!patterns[name])return;
+    try{
+      const A=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);
+      if(!A)return;
+      if(!ctx||ctx.state==='closed'){ctx=new A();master=ctx.createGain();master.gain.value=.26;master.connect(ctx.destination);}
+      const token=generation;
+      const run=()=>{if(!enabled||token!==generation||ctx.state!=='running')return;try{
+        const now=ctx.currentTime+.012;
+        for(const [freq,delay,length,shape,vol] of patterns[name]){
+          const o=ctx.createOscillator(),g=ctx.createGain(),t=now+delay;
+          o.type=shape;o.frequency.setValueAtTime(freq,t);
+          g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+length);
+          o.connect(g);g.connect(master);playing.add(o);
+          o.onended=()=>{playing.delete(o);o.disconnect();g.disconnect();};
+          o.start(t);o.stop(t+length+.02);
+        }
+      }catch{}};
+      if(ctx.state==='running')run();else Promise.resolve(ctx.resume()).then(run).catch(()=>{});
+    }catch{}
+  }
+  if(button){sync();button.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}sync();if(!enabled)stop();else play('pick')});}
+  return {play,stop};
+})();
+
 "use strict";
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
@@ -32,10 +80,10 @@ function paint(v,animate=false){
 }
 function sparkle(big){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const box=$("confetti");box.replaceChildren();for(let i=0;i<(big?42:18);i++){const s=document.createElement("span");s.textContent=pick(["✦","✿","★","·"]);s.style.setProperty("--c",pick(["#cfa4dc","#f0a6c6","#e2b46f","#9bbf9a"]));s.style.setProperty("--s",(12+Math.random()*16)+"px");const a=Math.random()*2*Math.PI, d=100+Math.random()*Math.min(innerWidth*.45,350);s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");s.style.setProperty("--r",(Math.random()*360)+"deg");box.appendChild(s);}setTimeout(()=>box.replaceChildren(),1100);}
 function draw(){
- if(busy)return;busy=true;$("drawBtn").disabled=true;$("speech").textContent="どんな運勢かな…";$("fortuneBox").classList.remove("revealed");$("fortuneBox").classList.add("shaking");
- timer=setTimeout(()=>{const v=generate();$("fortuneBox").classList.remove("shaking");paint(v,true);try{localStorage.setItem(STORAGE,JSON.stringify(v))}catch{}busy=false;$("drawBtn").disabled=false;timer=null},matchMedia("(prefers-reduced-motion: reduce)").matches?0:550);
+ if(busy)return;ACCIO_FX.play("bell");busy=true;$("drawBtn").disabled=true;$("speech").textContent="どんな運勢かな…";$("fortuneBox").classList.remove("revealed");$("fortuneBox").classList.add("shaking");
+ timer=setTimeout(()=>{const v=generate();$("fortuneBox").classList.remove("shaking");paint(v,true);ACCIO_FX.play("reveal");try{localStorage.setItem(STORAGE,JSON.stringify(v))}catch{}busy=false;$("drawBtn").disabled=false;timer=null},matchMedia("(prefers-reduced-motion: reduce)").matches?0:550);
 }
-function reset(){if(timer!==null)clearTimeout(timer);timer=null;busy=false;current=null;$("drawBtn").disabled=false;$("rank").textContent="？";$("message").textContent="どんな運勢が出るかな？";for(const id of ["color","item","action"])$(id).textContent="―";$("colorIcon").style.background="";$("colorIcon").style.color="";$("colorIcon").style.textShadow="";$("itemIcon").textContent="🎁";$("actionIcon").textContent="🌱";$("resultCard").dataset.rank="empty";$("resultCard").classList.remove("pop");$("robot").dataset.mood="happy";$("robot").classList.remove("react");$("speech").textContent="いっしょに引いてみよっ！";$("fortuneBox").classList.remove("shaking","revealed");$("confetti").replaceChildren();try{localStorage.removeItem(STORAGE)}catch{}}
+function reset(){ACCIO_FX.stop();if(timer!==null)clearTimeout(timer);timer=null;busy=false;current=null;$("drawBtn").disabled=false;$("rank").textContent="？";$("message").textContent="どんな運勢が出るかな？";for(const id of ["color","item","action"])$(id).textContent="―";$("colorIcon").style.background="";$("colorIcon").style.color="";$("colorIcon").style.textShadow="";$("itemIcon").textContent="🎁";$("actionIcon").textContent="🌱";$("resultCard").dataset.rank="empty";$("resultCard").classList.remove("pop");$("robot").dataset.mood="happy";$("robot").classList.remove("react");$("speech").textContent="いっしょに引いてみよっ！";$("fortuneBox").classList.remove("shaking","revealed");$("confetti").replaceChildren();try{localStorage.removeItem(STORAGE)}catch{}}
 $("drawBtn").addEventListener("click",draw);$("resetBtn").addEventListener("click",reset);
 window.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!["BUTTON","INPUT","TEXTAREA","SELECT","A"].includes(e.target.tagName)){e.preventDefault();draw();}});
 try{const v=JSON.parse(localStorage.getItem(STORAGE));if(v&&["f","m","c","it","act"].every(k=>typeof v[k]==="string")&&getFortune(v.f))paint(v)}catch{}

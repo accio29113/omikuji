@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
-</head>
+<style>.accio-sound-row{display:flex;justify-content:center;margin:6px 0 12px}.accio-sound-toggle{display:inline-flex;align-items:center;justify-content:center;padding:8px 17px;min-height:44px;border:1px solid #ded0e2;border-radius:99px;background:#fff9fd;color:#63536c;font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px #775c7712}.accio-sound-toggle[aria-pressed="false"]{background:#eee8ef;color:#756b79}.accio-sound-toggle:focus-visible{outline:3px solid #8f6bb4;outline-offset:3px}</style></head>
 <body>
 <div class="background" aria-hidden="true"><i>✿</i><i>✿</i><i>✦</i><i>✿</i><i>✦</i><i>✿</i></div>
 <header class="site-header">
   <div class="brand"><span class="logo-frame"><img src="./assets/logo.png" alt="ACCIO アクシオ"></span><span>プログラミング教室</span></div>
-</header>
+</header><div class="accio-sound-row"><button id="accio-sound-toggle" class="accio-sound-toggle" type="button" aria-pressed="true">🔊 音 ON</button></div>
 <main class="container">
   <section class="intro">
     <div class="heading"><p class="eyebrow">今日の小さなしあわせを見つけよう</p><h1>アクシオの<br class="mobile-break">しあわせ神社</h1></div>
@@ -58,6 +58,6 @@
 </main>
 <footer>© <span id="year"></span> プログラミング教室アクシオ</footer>
 <div id="confetti" aria-hidden="true"></div>
-<script src="./app.js"></script>
+<script src="./app.js?v=20261231-sound"></script>
 </body>
 </html>
