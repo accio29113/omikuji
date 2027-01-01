@@ -12,3 +12,9 @@ button{font:inherit}button:focus-visible,#rank:focus-visible{outline:3px solid #
 #confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}#confetti span{position:absolute;top:37%;left:50%;color:var(--c);font-size:var(--s);animation:confetti 1s cubic-bezier(.2,.75,.5,1) forwards}@keyframes confetti{0%{opacity:0;transform:translate(0,0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.25)}}
 @media(max-width:680px){.site-header{padding-top:15px}.container{padding:16px 15px 0;max-width:480px}.intro{margin-bottom:18px}.heading h1{font-size:35px}.mobile-break{display:initial}.eyebrow{font-size:11px}.subtitle{font-size:13px}.game-grid{grid-template-columns:1fr;gap:15px}.scene{height:280px}.torii{top:49px;height:190px}.speech{top:17px}.controls{padding:14px 18px 10px;gap:7px}.btn.primary{font-size:19px}.result-card{padding:10px}.paper-border{padding:18px 16px}.result-rank{font-size:48px}.gentle{font-size:11px}.background i{opacity:.22}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ACCIO app mascot — same lavender cat-ear character, three expressions. */
+.robot{left:calc(50% - 143px);bottom:25px;width:216px;height:216px;background-image:url("./assets/robot-happy.webp");background-size:contain;background-position:center bottom;background-repeat:no-repeat;filter:drop-shadow(0 8px 7px #674c7820)}
+.robot[data-mood="joy"]{background-image:url("./assets/robot-joy.webp")}
+.robot[data-mood="gentle"]{background-image:url("./assets/robot-gentle.webp")}
+@media(max-width:680px){.robot{left:calc(50% - 135px);width:206px;height:206px}}

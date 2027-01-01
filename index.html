@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css">
-<style>.accio-sound-row{display:flex;justify-content:center;margin:6px 0 12px}.accio-sound-toggle{display:inline-flex;align-items:center;justify-content:center;padding:8px 17px;min-height:44px;border:1px solid #ded0e2;border-radius:99px;background:#fff9fd;color:#63536c;font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px #775c7712}.accio-sound-toggle[aria-pressed="false"]{background:#eee8ef;color:#756b79}.accio-sound-toggle:focus-visible{outline:3px solid #8f6bb4;outline-offset:3px}</style></head>
+<link rel="stylesheet" href="./style.css?v=20270101-cat">
+<style>.accio-sound-row{display:flex;justify-content:center;margin:6px 0 12px}.accio-sound-toggle{display:inline-flex;align-items:center;justify-content:center;padding:8px 17px;min-height:44px;border:1px solid #ded0e2;border-radius:99px;background:#fff9fd;color:#63536c;font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;box-shadow:0 2px 6px #775c7712}.accio-sound-toggle[aria-pressed="false"]{background:#eee8ef;color:#756b79}.accio-sound-toggle:focus-visible{outline:3px solid #8f6bb4;outline-offset:3px}</style><link rel="preload" as="image" href="./assets/robot-happy.webp"><link rel="preload" as="image" href="./assets/robot-joy.webp"><link rel="preload" as="image" href="./assets/robot-gentle.webp">
+</head>
 <body>
 <div class="background" aria-hidden="true"><i>✿</i><i>✿</i><i>✦</i><i>✿</i><i>✦</i><i>✿</i></div>
 <header class="site-header">
@@ -27,10 +28,7 @@
         <div class="torii" aria-hidden="true"><i></i><b></b><span></span></div>
         <div class="scene-petals" aria-hidden="true">✿ <span>✧</span> ✿ <span>✧</span></div>
         <div class="speech" id="speech">いっしょに引いてみよっ！</div>
-        <div class="robot" id="robot" data-mood="happy" aria-hidden="true">
-          <div class="antenna"><span></span></div><div class="robot-head"><div class="ear left"></div><div class="ear right"></div><div class="face"><div class="eyes"><i></i><i></i></div><div class="cheek left"></div><div class="cheek right"></div><div class="mouth"></div></div></div>
-          <div class="robot-body"><div class="heart">♥</div><i class="arm left"></i><i class="arm right"></i></div><div class="feet"><i></i><i></i></div>
-        </div>
+        <div class="robot" id="robot" data-mood="happy" aria-hidden="true"></div>
         <div class="fortune-box" id="fortuneBox" aria-hidden="true"><div class="fortune-paper"><span>福</span></div><div class="box-lid"></div><div class="box-body"><span>おみくじ</span><b>✿</b></div></div>
         <div class="ground"></div>
       </div>
